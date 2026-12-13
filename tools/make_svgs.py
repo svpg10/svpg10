@@ -81,8 +81,8 @@ def hero():
           t(112, 40, "/  ELECTRONICS × SOFTWARE  /  DATASHEET REV 2026.12", 12, MUTED, extra='letter-spacing="1"'),
           t(W - 34, 40, "github.com/svpg10", 12, MUTED, "end"),
           f'<line x1="34" y1="54" x2="{W-34}" y2="54" stroke="{LINE}"/>']
-    ins = ["device physics", "electromagnetics", "thin-film CVD", "curiosity", "late nights"]
-    outs = ["simulations", "web apps", "desktop tools", "browser extensions", "VLSI (next)"]
+    ins = ["coffee", "curiosity", "what if?", "late nights", "deadlines"]
+    outs = ["Python · NumPy", "TypeScript · React", "Node · FastAPI", "C# · PowerShell", "VLSI (next)"]
     n = len(ins)
     for side, labels in (("L", ins), ("R", outs)):
         for i, lab in enumerate(labels):
@@ -126,62 +126,57 @@ def hero():
           typewriter(W, H - 22)]
     write("hero.svg", svg(W, H, "".join(b), "SVPG — Srikakulam Venkat Pranav Guptha, ECE at SRM IST Chennai, drawn as a chip die"))
 
-# ---------------------------------------------------------------- pinout
-def pinout():
-    banks = {
-        "L": ("SILICON", ["Device physics", "Thin-film CVD", "Electromagnetics", "Numerical models", "NumPy · Matplotlib", "VLSI ▸ loading"]),
-        "B": ("SYSTEMS", ["PostgreSQL · Prisma", "Puppeteer", "WebGL", "Chrome MV3", "Gemini API", "Vercel"]),
-        "R": ("FRAMEWORKS", ["React", "Next.js", "Vite", "Tailwind CSS", "Node · Express", "FastAPI"]),
-        "T": ("LANGUAGES", ["TypeScript", "JavaScript", "Python", "C#", "HTML · CSS", "PowerShell"]),
-    }
-    W, H = 1000, 680
-    bx, by, bw, bh = 300, 220, 400, 240
-    lead, gap = 26, 8
+# ---------------------------------------------------------------- forward pass (skills -> projects)
+def network():
+    skills = ["Device physics · Electromagnetics", "Thin-film CVD · Numerical models", "VLSI ▸ loading",
+              "Python · NumPy · Matplotlib", "TypeScript · JavaScript", "C# · PowerShell", "HTML · CSS · Tailwind",
+              "React · Next.js · Vite", "Node · Express · FastAPI", "PostgreSQL · Prisma",
+              "WebGL · Puppeteer · Chrome MV3", "Gemini API · Vercel"]
+    outs = [("CVD Studio", [0, 1, 3, 7]), ("CVD Slides", [0, 1, 4, 6]), ("SiliconSetu", [4, 6, 7]),
+            ("Argo", [5]), ("Zenith", [4, 7, 8]), ("WhatIf", [4, 8, 11]), ("TaxSense", [4, 7, 8, 11]),
+            ("ClaimNirnay", [4, 7]), ("VLSI × ML ▸ training", [2, 3])]
+    W, H, slot = 1000, 620, 2.4
+    T = slot * len(outs)
+    xin, x1, x2, xout = 290, 470, 640, 790
+    col = lambda n: [100 + i * (460 / (n - 1)) for i in range(n)]
+    yin, y1, y2, yout = col(len(skills)), col(7), col(6), col(len(outs))
+    on = 100 / len(outs)
     b = [DOTS, f'<rect width="{W}" height="{H}" rx="18" fill="{BG}"/>', f'<rect width="{W}" height="{H}" rx="18" fill="url(#dots)"/>',
-         f'<style>.hot{{animation:hot 1.4s ease-in-out infinite alternate}}@keyframes hot{{from{{opacity:1}}to{{opacity:.35}}}}</style>',
+         f'<style>.p{{opacity:0;animation:on {T}s linear infinite}}'
+         f'@keyframes on{{0%{{opacity:0}}1.5%,{on-1:.2f}%{{opacity:1}}{on:.2f}%,100%{{opacity:0}}}}'
+         f'.f{{fill:none;stroke:{TEAL};stroke-width:1.8;stroke-dasharray:10 7;animation:f .7s linear infinite}}'
+         f'@keyframes f{{to{{stroke-dashoffset:-17}}}}</style>',
          t(34, 40, "FIG. 2", 12, GOLD, extra='font-weight="700" letter-spacing="2"'),
-         t(96, 40, "PIN CONFIGURATION · QFP-24 · TOP VIEW", 12, MUTED, extra='letter-spacing="1"'),
-         t(W - 34, 40, "pins = things I have actually built with", 12, DIM, "end"),
-         f'<line x1="34" y1="54" x2="{W-34}" y2="54" stroke="{LINE}"/>',
-         f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="10" fill="#141c26" stroke="{LINE}" stroke-width="2"/>',
-         f'<circle cx="{bx+20}" cy="{by+20}" r="6" fill="#0b0f14" stroke="{GOLD}"/>',
-         t(bx + bw / 2, by + bh / 2 - 2, "SVPG-10", 30, TEXT, "middle", 'font-weight="800" letter-spacing="6"'),
-         t(bx + bw / 2, by + bh / 2 + 22, "full-stack · silicon-curious", 11, MUTED, "middle", 'letter-spacing="1"')]
-    pin = 1
-    for side in "LBRT":                       # QFP numbering: counter-clockwise from pin 1
-        bank, names = banks[side]
-        k = len(names)
-        for i, name in enumerate(names):
-            hot = "VLSI" in name
-            col = TEAL if hot else TEXT
-            cls = ' class="hot"' if hot else ""
-            if side in "LR":
-                step = bh / (k + 1)
-                y = by + step * (i + 1) if side == "L" else by + bh - step * (i + 1)
-                x0 = bx - lead if side == "L" else bx + bw
-                b.append(f'<rect{cls} x="{x0}" y="{y-5}" width="{lead}" height="10" rx="1.5" fill="{TEAL if hot else COPPER}"/>')
-                nx = bx + 12 if side == "L" else bx + bw - 12
-                b.append(t(nx, y + 4, str(pin), 10, DIM, "start" if side == "L" else "end"))
-                lx = x0 - gap if side == "L" else x0 + lead + gap
-                b.append(t(lx, y + 4, name, 14, col, "end" if side == "L" else "start", 'font-weight="600"' if hot else ""))
-            else:
-                step = bw / (k + 1)
-                x = bx + step * (i + 1) if side == "B" else bx + bw - step * (i + 1)
-                y0 = by + bh if side == "B" else by - lead
-                b.append(f'<rect x="{x-5}" y="{y0}" width="10" height="{lead}" rx="1.5" fill="{COPPER}"/>')
-                ny = by + bh - 10 if side == "B" else by + 18
-                b.append(t(x, ny, str(pin), 10, DIM, "middle"))
-                ly = y0 + lead + gap if side == "B" else y0 - gap
-                anchor = "end" if side == "B" else "start"
-                b.append(f'<text x="{x+4}" y="{ly}" font-size="14" fill="{col}" text-anchor="{anchor}" '
-                         f'transform="rotate(-90 {x+4} {ly})">{esc(name)}</text>')
-            pin += 1
-        # bank label inside the body edge
-        pos = {"L": (bx + 34, by + bh / 2, -90), "R": (bx + bw - 34, by + bh / 2, 90),
-               "T": (bx + bw / 2, by + 46, 0), "B": (bx + bw / 2, by + bh - 34, 0)}[side]
-        b.append(f'<text x="{pos[0]}" y="{pos[1]}" font-size="10" fill="{GOLD}" text-anchor="middle" letter-spacing="3" '
-                 f'transform="rotate({pos[2]} {pos[0]} {pos[1]})">{bank}</text>')
-    write("pinout.svg", svg(W, H, "".join(b), "Pin configuration: skills drawn as the pins of a 24-pin chip"))
+         t(96, 40, "FORWARD PASS · SKILLS IN, PROJECTS OUT", 12, MUTED, extra='letter-spacing="1"'),
+         t(W - 34, 40, "model: SVPG-10 · always training", 12, DIM, "end"),
+         f'<line x1="34" y1="54" x2="{W-34}" y2="54" stroke="{LINE}"/>']
+    # dense layer weights
+    for ax, ay, bx, by in ((xin, yin, x1, y1), (x1, y1, x2, y2), (x2, y2, xout, yout)):
+        b += [f'<line x1="{ax}" y1="{a:.0f}" x2="{bx}" y2="{c:.0f}" stroke="{LINE}" stroke-opacity=".45"/>' for a in ay for c in by]
+    for x, ys in ((x1, y1), (x2, y2)):
+        b += [f'<circle cx="{x}" cy="{y:.0f}" r="9" fill="{PANEL}" stroke="{COPPER}" stroke-width="1.4"/>' for y in ys]
+    for i, (name, y) in enumerate(zip(skills, yin)):
+        b += [f'<circle cx="{xin}" cy="{y:.0f}" r="7" fill="{PANEL}" stroke="{GOLD}" stroke-width="1.4"/>',
+              t(xin - 18, y + 4, name, 12, MUTED, "end")]
+    for (name, _), y in zip(outs, yout):
+        dash = ' stroke-dasharray="3 3"' if "training" in name else ""
+        b += [f'<circle cx="{xout}" cy="{y:.0f}" r="9" fill="{PANEL}" stroke="{TEAL}" stroke-width="1.4"{dash}/>',
+              t(xout + 18, y + 4, name, 13, TEXT)]
+    # one highlighted inference per project, in turn
+    for k, (name, used) in enumerate(outs):
+        g = [f'<g class="p" style="animation-delay:{k*slot - T:.1f}s">']
+        for i in used:
+            a, c = y1[i * len(y1) // len(skills)], y2[(k * len(y2)) // len(outs)]
+            g += [f'<path class="f" d="M{xin} {yin[i]:.0f} L{x1} {a:.0f} L{x2} {c:.0f} L{xout} {yout[k]:.0f}"/>',
+                  f'<circle cx="{xin}" cy="{yin[i]:.0f}" r="7" fill="{GOLD}"/>',
+                  t(xin - 18, yin[i] + 4, skills[i], 12, TEXT, "end"),
+                  f'<circle cx="{x1}" cy="{a:.0f}" r="6" fill="{TEAL}"/>', f'<circle cx="{x2}" cy="{c:.0f}" r="6" fill="{TEAL}"/>']
+        g += [f'<circle cx="{xout}" cy="{yout[k]:.0f}" r="9" fill="{TEAL}"/>',
+              t(xout + 18, yout[k] + 4, name, 13, TEAL), '</g>']
+        b += g
+    for x, lab in ((xin, "INPUT"), (x1, "HIDDEN 1"), (x2, "HIDDEN 2"), (xout, "OUTPUT")):
+        b.append(t(x, H - 24, lab, 10, GOLD, "middle", 'letter-spacing="3"'))
+    write("network.svg", svg(W, H, "".join(b), "A neural network: skills as input neurons, projects as outputs"))
 
 # ---------------------------------------------------------------- timing diagram
 def timing():
@@ -212,7 +207,7 @@ def timing():
     b.append(f'<path class="w" d="M{x0} {y+lo} H{x0+10} V{y+hi} H{x1}" stroke="{GOLD}"/>')
     # bus with one segment per repo, in creation order
     y = ys[2]
-    segs = ["TAXSENSE", "ZENITH", "EXPLAIN", "PRICE·CMP", "WHATIF", "CVD STUDIO", "SLIDES", "ARGO"]
+    segs = ["TAXSENSE", "ZENITH", "EXPLAIN", "PRICE·CMP", "WHATIF", "CVD STUDIO", "SLIDES", "ARGO", "SETU", "CLAIM"]
     sw = (x1 - x0) / len(segs); s = 7
     for i, name in enumerate(segs):
         a, z = x0 + i * sw, x0 + (i + 1) * sw
@@ -220,7 +215,7 @@ def timing():
         b.append(f'<path d="M{a} {y} L{a+s} {y+hi} H{z-s} L{z} {y} L{z-s} {y+lo} H{a+s} Z" '
                  f'fill="{TEAL if last else "#14202a"}" fill-opacity="{.22 if last else 1}" stroke="{TEAL}" stroke-width="1.5"/>')
         b.append(t((a + z) / 2, y + 4, name, 11, TEXT, "middle", 'font-weight="600"' if last else ""))
-    months = ["JUN", "JUL", "JUL", "AUG", "OCT", "OCT", "NOV", "DEC"]
+    months = ["JUN", "JUL", "JUL", "AUG", "OCT", "OCT", "NOV", "DEC", "DEC", "DEC"]
     for i, m in enumerate(months):
         b.append(t(x0 + (i + .5) * sw, y + 30, m, 9, DIM, "middle", 'letter-spacing="1"'))
     # vlsi rises after the CVD/solid-state work
@@ -269,51 +264,114 @@ def upcoming():
 
 # ---------------------------------------------------------------- project cards
 CARDS = [
-    ("U1", "cvd-studio", "CVD Studio", "SILICON", "REPO",
-     ["Scientific LPCVD workbench: precursor flux,", "regimes and temperature sweeps, 3D landing."],
-     "Next.js · FastAPI · Python · TypeScript", "with Santosh Raj Murali"),
-    ("U2", "cvd-slides", "CVD Slides", "SILICON", "REPO",
+    ("cvd-studio", "CVD Studio", "SILICON", "REPO",
+     ["LPCVD reactor modelling: set up a furnace and", "see film thickness on every wafer, in 3-D."],
+     "Next.js · Three.js · Plotly · Python"),
+    ("cvd-slides", "CVD Slides", "SILICON", "LIVE",
      ["Thin-film uniformity, told as an interactive", "deck: wafer picker, charts, speaker notes."],
      "HTML · CSS · JavaScript · zero build"),
-    ("U3", "argo", "Argo", "DESKTOP AI", "NEW",
+    ("siliconsetu", "SiliconSetu", "SILICON", "REPO",
+     ["Guide to India's semiconductor ecosystem:", "fabs, schemes, open calls, student routes."],
+     "Next.js · TypeScript · Leaflet · Zod"),
+    ("argo", "Argo", "ON-DEVICE ML", "REPO",
      ["A robot on your Windows desktop that finds", "AI skills by meaning. MiniLM in plain C#."],
-     "C# · .NET 4.8 · on-device embeddings"),
-    ("U4", "whatif", "WhatIf", "WEB", "LIVE",
+     "C# · .NET 4.8 · sentence embeddings"),
+    ("zenith", "Zenith", "SPACE", "LIVE",
+     ["A live 3D sky map of what is over your head:", "the ISS, planets, stars and constellations."],
+     "React 19 · three.js · satellite.js · Express"),
+    ("whatif", "WhatIf", "AI × MATH", "LIVE",
      ["One decision, possible futures. Gemini writes", "the scenario; explicit equations simulate it."],
      "Vanilla JS · Node · Gemini · zero deps"),
-    ("U5", "zenith", "Zenith", "SPACE", "LIVE",
-     ["Real-time satellite tracking observatory:", "SGP4 orbits, polar radar, globe, AI logs."],
-     "React 19 · TypeScript · Leaflet · Node"),
-    ("U6", "taxsense", "TaxSense", "HACKATHON", "REPO",
+    ("taxsense", "TaxSense", "HACKATHON", "REPO",
      ["Conversational ITR filing copilot: Form 16", "import, old vs new regime, deduction finder."],
      "React 19 · TypeScript · Gemini · Zustand"),
+    ("claimnirnay", "ClaimNirnay", "OCR · IN-BROWSER", "LIVE",
+     ["Claim rejected? Checks if it's fair against", "fixed rules. Nothing leaves your browser."],
+     "Next.js · tesseract.js · pdf.js · Zod"),
 ]
 
-def card(ref, slug, title, tag, status, lines, stack, collab=None):
-    W, H = 480, 196
-    scol = {"LIVE": TEAL, "NEW": GOLD, "WIP": GOLD, "REPO": MUTED}[status]
+def anim(attr, values, dur, begin=0):
+    return f'<animate attributeName="{attr}" values="{values}" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/>'
+
+def visual(slug):
+    """Mini animated picture of what the project does, in a 432 x 86 box."""
+    o = []
+    if slug == "cvd-studio":                     # wafers in a furnace, film growing
+        o.append(f'<rect x="20" y="12" width="392" height="62" rx="31" fill="none" stroke="{COPPER}" stroke-width="1.5"/>')
+        for i in range(15):
+            h = 44 - abs(i - 7) * 2
+            o.append(f'<rect x="{62+i*22}" y="{43-h/2}" width="7" height="{h}" rx="2" fill="{TEAL}">{anim("opacity", ".15;1;.15", 3, i*.15)}</rect>')
+    elif slug == "cvd-slides":                   # wafer map
+        for i, r in enumerate((40, 30, 20, 10)):
+            o.append(f'<circle cx="80" cy="43" r="{r}" fill="{TEAL}" fill-opacity=".13" stroke="{TEAL}">{anim("stroke-opacity", ".2;1;.2", 2.4, i*.3)}</circle>')
+        for i in range(12):
+            h = 18 + (i * 37) % 44
+            o.append(f'<rect x="{160+i*21}" y="{76-h}" width="12" height="{h}" fill="{GOLD}" opacity=".65">{anim("opacity", ".3;.9;.3", 2.4, i*.12)}</rect>')
+    elif slug == "siliconsetu":                  # twelve approved units, pinging
+        pts = [(40,50),(74,24),(108,62),(142,36),(176,66),(210,20),(244,48),(278,70),(312,32),(346,58),(378,22),(402,52)]
+        o.append(f'<path d="M{" L".join(f"{x} {y}" for x, y in pts)}" fill="none" stroke="{LINE}" stroke-width="1.5"/>')
+        for i, (x, y) in enumerate(pts):
+            o.append(f'<rect x="{x-5}" y="{y-5}" width="10" height="10" fill="{GOLD}"/>'
+                     f'<circle cx="{x}" cy="{y}" r="5" fill="none" stroke="{TEAL}">{anim("r", "5;16", 2.4, i*.2)}{anim("opacity", "1;0", 2.4, i*.2)}</circle>')
+    elif slug == "argo":                         # embedding space, query finds neighbours
+        near = [(196,30),(232,58),(168,62)]
+        rnd = random.Random(7)
+        for i in range(60):
+            o.append(f'<circle cx="{rnd.randint(8, 424)}" cy="{rnd.randint(6, 80)}" r="2.5" fill="{DIM}"/>')
+        for i, (x, y) in enumerate(near):
+            o.append(f'<line x1="200" y1="48" x2="{x}" y2="{y}" stroke="{TEAL}" stroke-width="1.5">{anim("opacity", "0;1;0", 2.4, i*.3)}</line>'
+                     f'<circle cx="{x}" cy="{y}" r="4.5" fill="{TEAL}"/>')
+        o.append(f'<circle cx="200" cy="48" r="6" fill="{GOLD}">{anim("r", "5;8;5", 1.6)}</circle>')
+        o.append(t(268, 22, "query → nearest skill", 11, MUTED))
+    elif slug == "zenith":                       # orbits
+        o.append(f'<circle cx="216" cy="43" r="17" fill="#1d3b4a" stroke="{TEAL}"/>')
+        for i, (rx, ry, rot) in enumerate(((70, 20, -12), (120, 30, 9), (180, 36, -4))):
+            d = f"M{216-rx} 43a{rx} {ry} 0 1 0 {2*rx} 0a{rx} {ry} 0 1 0 {-2*rx} 0"
+            o.append(f'<g transform="rotate({rot} 216 43)"><path d="{d}" fill="none" stroke="{LINE}" stroke-width="1.3"/>'
+                     f'<circle r="4" fill="{GOLD if i == 0 else TEXT}"><animateMotion dur="{4+i*2}s" repeatCount="indefinite" path="{d}"/></circle></g>')
+    elif slug == "whatif":                       # three futures
+        for i, y in enumerate((14, 43, 72)):
+            d = f"M40 43 C150 43 150 {y} 260 {y} H360"
+            o.append(f'<path d="{d}" fill="none" stroke="{LINE}" stroke-width="1.5"/>'
+                     f'<circle r="4" fill="{(TEAL, GOLD, COPPER)[i]}"><animateMotion dur="{2.6+i*.5}s" repeatCount="indefinite" path="{d}"/></circle>')
+            o.append(t(372, y + 4, f"future {i+1}", 10, MUTED))
+        o.append(f'<circle cx="40" cy="43" r="7" fill="{TEXT}"/>')
+    elif slug == "taxsense":                     # old vs new regime
+        for y, lab, c, w in ((24, "old regime", COPPER, 290), (58, "new regime", TEAL, 220)):
+            o.append(t(20, y + 4, lab, 11, MUTED))
+            o.append(f'<rect x="108" y="{y-8}" width="{w}" height="15" rx="3" fill="{c}" opacity=".8">{anim("width", f"30;{w};{w}", 3.2)}</rect>')
+    else:                                        # claimnirnay: scan a letter, give a verdict
+        o.append(f'<rect x="30" y="6" width="120" height="76" rx="4" fill="#0f161f" stroke="{LINE}"/>')
+        for i in range(6):
+            o.append(f'<rect x="42" y="{16+i*11}" width="{96 - (i%3)*18}" height="4" fill="{DIM}"/>')
+        o.append(f'<rect x="32" y="10" width="116" height="2" fill="{TEAL}">{anim("y", "10;78;10", 3)}</rect>')
+        o.append(f'<path d="M165 43 H228 m-8 -6 l8 6 l-8 6" fill="none" stroke="{COPPER}" stroke-width="1.6"/>')
+        o.append(f'<g>{anim("opacity", ".25;1;1;.25", 3)}<rect x="246" y="24" width="160" height="38" rx="6" fill="none" stroke="{TEAL}" stroke-width="1.6"/>'
+                 f'{t(326, 48, "CHALLENGEABLE?", 13, TEAL, "middle", chr(32).join(["letter-spacing=" + chr(34) + "1.5" + chr(34)]))}</g>')
+    return "".join(o)
+
+def card(ref, slug, title, tag, status, lines, stack):
+    W, H = 480, 280
+    scol = TEAL if status == "LIVE" else MUTED
     acc = TEAL if tag == "SILICON" else GOLD
-    b = [f'<style>.led{{animation:blink 1.4s ease-in-out infinite alternate}}@keyframes blink{{to{{opacity:.2}}}}</style>',
+    led = ' class="led"' if status == "LIVE" else ""
+    b = ['<style>.led{animation:blink 1.4s ease-in-out infinite alternate}@keyframes blink{to{opacity:.2}}</style>',
          f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="12" fill="{PANEL}" stroke="{LINE}" stroke-width="1.5"/>',
-         f'<rect x="1" y="22" width="3" height="{H-44}" fill="{acc}"/>']
-    for i in range(14):                          # decorative IC leads
-        x = 34 + i * 30
-        b += [f'<rect x="{x}" y="1" width="8" height="5" fill="{COPPER}" opacity=".5"/>',
-              f'<rect x="{x}" y="{H-6}" width="8" height="5" fill="{COPPER}" opacity=".5"/>']
-    b += [f'<circle cx="26" cy="30" r="4" fill="none" stroke="{GOLD}"/>',
-          t(38, 34, ref, 11, GOLD, extra='font-weight="700"'),
-          t(66, 34, tag, 10, acc, extra='letter-spacing="2"'),
-          f'<rect x="{W-24-len(status)*8-26}" y="18" width="{len(status)*8+26}" height="22" rx="11" fill="none" stroke="{scol}" stroke-opacity=".6"/>',
-          f'<circle{" class=" + chr(34) + "led" + chr(34) if status == "LIVE" else ""} cx="{W-24-len(status)*8-14}" cy="29" r="3.5" fill="{scol}"/>',
-          t(W - 33, 33, status, 10, scol, "end", 'letter-spacing="1.5"'),
-          t(24, 80, title, 26, TEXT, extra='font-weight="800"'),
-          t(24 + len(title) * 16 + 14, 79, f"× {collab}", 12, TEAL) if collab else "",
-          t(24, 110, lines[0], 13, MUTED), t(24, 129, lines[1], 13, MUTED),
-          f'<line x1="24" y1="148" x2="{W-24}" y2="148" stroke="{LINE}"/>',
-          t(24, 170, stack, 11, "#a8b3bf"), t(W - 24, 170, "↗", 14, acc, "end")]
+         f'<circle cx="26" cy="28" r="4" fill="none" stroke="{GOLD}"/>',
+         t(38, 32, ref, 11, GOLD, extra='font-weight="700"'),
+         t(66, 32, tag, 10, acc, extra='letter-spacing="2"'),
+         f'<circle{led} cx="{W-70}" cy="28" r="3.5" fill="{scol}"/>',
+         t(W - 24, 32, status, 10, scol, "end", 'letter-spacing="1.5"'),
+         f'<rect x="24" y="46" width="{W-48}" height="86" rx="8" fill="{BG}"/>',
+         f'<svg x="24" y="46" width="432" height="86" viewBox="0 0 432 86">{visual(slug)}</svg>',
+         t(24, 168, title, 24, TEXT, extra='font-weight="800"'),
+         t(24 + len(title) * 14.5 + 14, 167, "× Santosh Raj Murali", 11, TEAL) if slug == "cvd-studio" else "",
+         t(24, 196, lines[0], 13, MUTED), t(24, 215, lines[1], 13, MUTED),
+         f'<line x1="24" y1="234" x2="{W-24}" y2="234" stroke="{LINE}"/>',
+         t(24, 257, stack, 11, "#a8b3bf"), t(W - 24, 257, "↗", 14, acc, "end")]
     write(f"cards/{slug}.svg", svg(W, H, "".join(b), f"{title}: {' '.join(lines)}"))
 
-hero(); pinout(); timing(); upcoming()
-for c in CARDS:
-    card(*c)
+hero(); network(); timing(); upcoming()
+for n, c in enumerate(CARDS, 1):
+    card(f"U{n}", *c)
 print("ok")

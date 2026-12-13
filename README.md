@@ -23,19 +23,21 @@ Known side effects: turns lecture notes into interactive websites, converts coff
 - **Offline-capable.** Argo runs a sentence-embedding model in plain C#, no Python, no network.
 - **Low quiescent current.** Runs on curiosity and `"what if?"`.
 
-### `03` &nbsp;Pin configuration
+### `03` &nbsp;Forward pass
 
-<img src="assets/pinout.svg" width="100%" alt="Skills drawn as pins of a 24-pin chip. Silicon: device physics, thin-film CVD, electromagnetics, numerical models, NumPy and Matplotlib, VLSI (loading). Languages: TypeScript, JavaScript, Python, C#, HTML and CSS, PowerShell. Frameworks: React, Next.js, Vite, Tailwind CSS, Node and Express, FastAPI. Systems: PostgreSQL and Prisma, Puppeteer, WebGL, Chrome MV3, Gemini API, Vercel.">
+<img src="assets/network.svg" width="100%" alt="A neural network with skills as inputs and projects as outputs. Skills: device physics, electromagnetics, thin-film CVD, numerical models, VLSI (loading), Python, NumPy, Matplotlib, TypeScript, JavaScript, C#, PowerShell, HTML, CSS, Tailwind, React, Next.js, Vite, Node, Express, FastAPI, PostgreSQL, Prisma, WebGL, Puppeteer, Chrome MV3, Gemini API, Vercel.">
 
 ### `04` &nbsp;Functional blocks
 
 <p align="center">
-  <a href="https://github.com/svpg10/SSD-project"><img src="assets/cards/cvd-studio.svg" width="49%" alt="CVD Studio: scientific LPCVD workbench, built with Santosh Raj Murali"></a>
-  <a href="https://github.com/svpg10/ssd_slides"><img src="assets/cards/cvd-slides.svg" width="49%" alt="CVD Slides: interactive thin-film uniformity deck"></a>
-  <a href="https://github.com/svpg10/skill-box-"><img src="assets/cards/argo.svg" width="49%" alt="Argo: a desktop robot that finds AI skills by meaning"></a>
-  <a href="https://whatif-red.vercel.app"><img src="assets/cards/whatif.svg" width="49%" alt="WhatIf: one decision, possible futures"></a>
-  <a href="https://project-zenith-three.vercel.app"><img src="assets/cards/zenith.svg" width="49%" alt="Zenith: real-time satellite tracking observatory"></a>
-  <a href="https://github.com/svpg10/TAXSENSE"><img src="assets/cards/taxsense.svg" width="49%" alt="TaxSense: conversational ITR filing copilot"></a>
+  <a href="https://github.com/svpg10/CVD--STUDIO"><img src="assets/cards/cvd-studio.svg" width="49%" alt="CVD Studio"></a>
+  <a href="https://ssdslides.vercel.app"><img src="assets/cards/cvd-slides.svg" width="49%" alt="CVD Slides"></a>
+  <a href="https://github.com/svpg10/SiliconSetu"><img src="assets/cards/siliconsetu.svg" width="49%" alt="SiliconSetu"></a>
+  <a href="https://github.com/svpg10/skill-box-"><img src="assets/cards/argo.svg" width="49%" alt="Argo"></a>
+  <a href="https://project-zenith-three.vercel.app"><img src="assets/cards/zenith.svg" width="49%" alt="Zenith"></a>
+  <a href="https://whatif-red.vercel.app"><img src="assets/cards/whatif.svg" width="49%" alt="WhatIf"></a>
+  <a href="https://github.com/svpg10/TAXSENSE"><img src="assets/cards/taxsense.svg" width="49%" alt="TaxSense"></a>
+  <a href="https://claimnirnay.vercel.app"><img src="assets/cards/claimnirnay.svg" width="49%" alt="ClaimNirnay"></a>
 </p>
 
 <sub>Also on the bench: <a href="https://github.com/svpg10/blinkit-pop-up-">Price Compare</a> (Chrome extension, WIP) · <a href="https://explain-this-repo-lac.vercel.app">explain-this-repo</a></sub>
@@ -49,7 +51,7 @@ Known side effects: turns lecture notes into interactive websites, converts coff
 
 ### `06` &nbsp;Timing diagram
 
-<img src="assets/timing.svg" width="100%" alt="Timing diagram from June to December 2026: one bus segment per project shipped, from TaxSense to Argo, with VLSI learning rising after the CVD Studio work">
+<img src="assets/timing.svg" width="100%" alt="Timing diagram from June to December 2026: one bus segment per project shipped, from TaxSense to ClaimNirnay, with VLSI learning rising after the CVD Studio work">
 
 ### `07` &nbsp;Absolute maximum ratings
 
