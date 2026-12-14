@@ -132,8 +132,8 @@ def network():
               "Python · NumPy · Matplotlib", "TypeScript · JavaScript", "C# · PowerShell", "HTML · CSS · Tailwind",
               "React · Next.js · Vite", "Node · Express · FastAPI", "PostgreSQL · Prisma",
               "WebGL · Puppeteer · Chrome MV3", "Gemini API · Vercel"]
-    outs = [("CVD Studio", [0, 1, 3, 7]), ("CVD Slides", [0, 1, 4, 6]), ("SiliconSetu", [4, 6, 7]),
-            ("Argo", [5]), ("Zenith", [4, 7, 8]), ("WhatIf", [4, 8, 11]), ("TaxSense", [4, 7, 8, 11]),
+    outs = [("CVD Studio", [0, 1, 3, 7]), ("TaxSense", [4, 7, 8, 11]), ("SiliconSetu", [4, 6, 7]),
+            ("Argo", [5]), ("Zenith", [4, 7, 8]), ("WhatIf", [4, 8, 11]), ("Explain This Repo", [4, 7, 8, 11]),
             ("ClaimNirnay", [4, 7]), ("VLSI × ML ▸ training", [2, 3])]
     W, H, slot = 1000, 620, 2.4
     T = slot * len(outs)
@@ -264,30 +264,14 @@ def upcoming():
 
 # ---------------------------------------------------------------- project cards
 CARDS = [
-    ("cvd-studio", "CVD Studio", "SILICON", "REPO",
-     ["LPCVD reactor modelling: set up a furnace and", "see film thickness on every wafer, in 3-D."],
-     "Next.js · Three.js · Plotly · Python"),
-    ("cvd-slides", "CVD Slides", "SILICON", "LIVE",
-     ["Thin-film uniformity, told as an interactive", "deck: wafer picker, charts, speaker notes."],
-     "HTML · CSS · JavaScript · zero build"),
-    ("siliconsetu", "SiliconSetu", "SILICON", "REPO",
-     ["Guide to India's semiconductor ecosystem:", "fabs, schemes, open calls, student routes."],
-     "Next.js · TypeScript · Leaflet · Zod"),
-    ("argo", "Argo", "ON-DEVICE ML", "REPO",
-     ["A robot on your Windows desktop that finds", "AI skills by meaning. MiniLM in plain C#."],
-     "C# · .NET 4.8 · sentence embeddings"),
-    ("zenith", "Zenith", "SPACE", "LIVE",
-     ["A live 3D sky map of what is over your head:", "the ISS, planets, stars and constellations."],
-     "React 19 · three.js · satellite.js · Express"),
-    ("whatif", "WhatIf", "AI × MATH", "LIVE",
-     ["One decision, possible futures. Gemini writes", "the scenario; explicit equations simulate it."],
-     "Vanilla JS · Node · Gemini · zero deps"),
-    ("taxsense", "TaxSense", "HACKATHON", "REPO",
-     ["Conversational ITR filing copilot: Form 16", "import, old vs new regime, deduction finder."],
-     "React 19 · TypeScript · Gemini · Zustand"),
-    ("claimnirnay", "ClaimNirnay", "OCR · IN-BROWSER", "LIVE",
-     ["Claim rejected? Checks if it's fair against", "fixed rules. Nothing leaves your browser."],
-     "Next.js · tesseract.js · pdf.js · Zod"),
+    ('cvd-studio', 'CVD Studio', 'SILICON', 'REPO', ['LPCVD reactor modelling: set up a furnace and', 'see film thickness on every wafer, in 3-D.'], 'Next.js · Three.js · Plotly · Python'),
+    ('taxsense', 'TaxSense', 'HACKATHON', 'REPO', ['Conversational ITR filing copilot: Form 16', 'import, old vs new regime, deduction finder.'], 'React 19 · TypeScript · Gemini · Zustand'),
+    ('siliconsetu', 'SiliconSetu', 'SILICON', 'REPO', ["Guide to India's semiconductor ecosystem:", 'fabs, schemes, open calls, student routes.'], 'Next.js · TypeScript · Leaflet · Zod'),
+    ('argo', 'Argo', 'ON-DEVICE ML', 'REPO', ['A robot on your Windows desktop that finds', 'AI skills by meaning. MiniLM in plain C#.'], 'C# · .NET 4.8 · sentence embeddings'),
+    ('zenith', 'Zenith', 'SPACE', 'LIVE', ['A live 3D sky map of what is over your head:', 'the ISS, planets, stars and constellations.'], 'React 19 · three.js · satellite.js · Express'),
+    ('whatif', 'WhatIf', 'AI × MATH', 'LIVE', ['One decision, possible futures. Gemini writes', 'the scenario; explicit equations simulate it.'], 'Vanilla JS · Node · Gemini · zero deps'),
+    ('explain', 'Explain This Repo', 'OPEN SOURCE', 'LIVE', ['A route to your first pull request: what a', 'repo does, how to run it, where to start.'], 'React · TypeScript · Gemini · Express'),
+    ('claimnirnay', 'ClaimNirnay', 'OCR · IN-BROWSER', 'LIVE', ["Claim rejected? Checks if it's fair against", 'fixed rules. Nothing leaves your browser.'], 'Next.js · tesseract.js · pdf.js · Zod'),
 ]
 
 def anim(attr, values, dur, begin=0):
@@ -301,12 +285,6 @@ def visual(slug):
         for i in range(15):
             h = 44 - abs(i - 7) * 2
             o.append(f'<rect x="{62+i*22}" y="{43-h/2}" width="7" height="{h}" rx="2" fill="{TEAL}">{anim("opacity", ".15;1;.15", 3, i*.15)}</rect>')
-    elif slug == "cvd-slides":                   # wafer map
-        for i, r in enumerate((40, 30, 20, 10)):
-            o.append(f'<circle cx="80" cy="43" r="{r}" fill="{TEAL}" fill-opacity=".13" stroke="{TEAL}">{anim("stroke-opacity", ".2;1;.2", 2.4, i*.3)}</circle>')
-        for i in range(12):
-            h = 18 + (i * 37) % 44
-            o.append(f'<rect x="{160+i*21}" y="{76-h}" width="12" height="{h}" fill="{GOLD}" opacity=".65">{anim("opacity", ".3;.9;.3", 2.4, i*.12)}</rect>')
     elif slug == "siliconsetu":                  # twelve approved units, pinging
         pts = [(40,50),(74,24),(108,62),(142,36),(176,66),(210,20),(244,48),(278,70),(312,32),(346,58),(378,22),(402,52)]
         o.append(f'<path d="M{" L".join(f"{x} {y}" for x, y in pts)}" fill="none" stroke="{LINE}" stroke-width="1.5"/>')
@@ -340,6 +318,12 @@ def visual(slug):
         for y, lab, c, w in ((24, "old regime", COPPER, 290), (58, "new regime", TEAL, 220)):
             o.append(t(20, y + 4, lab, 11, MUTED))
             o.append(f'<rect x="108" y="{y-8}" width="{w}" height="15" rx="3" fill="{c}" opacity=".8">{anim("width", f"30;{w};{w}", 3.2)}</rect>')
+    elif slug == "explain":                      # walk the repo tree to a first PR
+        for i, name in enumerate(("README.md", "src/", "server.ts", "good-first-issue")):
+            x, y = 24 + i * 18, 16 + i * 19
+            o.append(f'<g>{anim("opacity", ".35;1;.35", 3.2, i*.5)}<rect x="{x}" y="{y-7}" width="8" height="8" fill="{TEAL}"/>{t(x+16, y+2, name, 11, TEXT)}</g>')
+        o.append(f'<path d="M224 73 H286 m-8 -6 l8 6 l-8 6" fill="none" stroke="{COPPER}" stroke-width="1.6"/>')
+        o.append(f'<rect x="300" y="58" width="110" height="24" rx="6" fill="none" stroke="{GOLD}"/>' + t(355, 74, "first PR", 12, GOLD, "middle"))
     else:                                        # claimnirnay: scan a letter, give a verdict
         o.append(f'<rect x="30" y="6" width="120" height="76" rx="4" fill="#0f161f" stroke="{LINE}"/>')
         for i in range(6):

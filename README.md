@@ -31,29 +31,33 @@ Known side effects: turns lecture notes into interactive websites, converts coff
 
 <p align="center">
   <a href="https://github.com/svpg10/CVD--STUDIO"><img src="assets/cards/cvd-studio.svg" width="49%" alt="CVD Studio"></a>
-  <a href="https://ssdslides.vercel.app"><img src="assets/cards/cvd-slides.svg" width="49%" alt="CVD Slides"></a>
+  <a href="https://github.com/svpg10/TAXSENSE"><img src="assets/cards/taxsense.svg" width="49%" alt="TaxSense"></a>
   <a href="https://github.com/svpg10/SiliconSetu"><img src="assets/cards/siliconsetu.svg" width="49%" alt="SiliconSetu"></a>
   <a href="https://github.com/svpg10/skill-box-"><img src="assets/cards/argo.svg" width="49%" alt="Argo"></a>
   <a href="https://project-zenith-three.vercel.app"><img src="assets/cards/zenith.svg" width="49%" alt="Zenith"></a>
   <a href="https://whatif-red.vercel.app"><img src="assets/cards/whatif.svg" width="49%" alt="WhatIf"></a>
-  <a href="https://github.com/svpg10/TAXSENSE"><img src="assets/cards/taxsense.svg" width="49%" alt="TaxSense"></a>
+  <a href="https://explain-this-repo-lac.vercel.app"><img src="assets/cards/explain.svg" width="49%" alt="Explain This Repo"></a>
   <a href="https://claimnirnay.vercel.app"><img src="assets/cards/claimnirnay.svg" width="49%" alt="ClaimNirnay"></a>
 </p>
 
-<sub>Also on the bench: <a href="https://github.com/svpg10/blinkit-pop-up-">Price Compare</a> (Chrome extension, WIP) · <a href="https://explain-this-repo-lac.vercel.app">explain-this-repo</a></sub>
+<sub>Also on the bench: <a href="https://github.com/svpg10/blinkit-pop-up-">Price Compare</a> (Chrome extension, WIP) · <a href="https://ssdslides.vercel.app">CVD Slides</a></sub>
 
-### `05` &nbsp;Product preview
+### `05` &nbsp;Personal website
+
+Check out **[About me](https://svpg.vercel.app)** on my personal website: [svpg.vercel.app](https://svpg.vercel.app)
+
+### `06` &nbsp;Product preview
 
 > [!NOTE]
 > **Advance information.** The parts below are in development and not yet released. Titles, venues and results will be published when they are ready.
 
 <img src="assets/upcoming.svg" width="100%" alt="Upcoming: a research paper on ML safety (in preparation), a research paper in VLSI (ongoing), and a mini project integrating VLSI and ML (loading)">
 
-### `06` &nbsp;Timing diagram
+### `07` &nbsp;Timing diagram
 
 <img src="assets/timing.svg" width="100%" alt="Timing diagram from June to December 2026: one bus segment per project shipped, from TaxSense to ClaimNirnay, with VLSI learning rising after the CVD Studio work">
 
-### `07` &nbsp;Absolute maximum ratings
+### `08` &nbsp;Absolute maximum ratings
 
 | Parameter | Min | Max | Unit |
 |:--|:-:|:-:|:--|
@@ -63,7 +67,7 @@ Known side effects: turns lecture notes into interactive websites, converts coff
 
 <sub>Stresses beyond these ratings may cause a new side project.</sub>
 
-### `08` &nbsp;Ordering information
+### `09` &nbsp;Ordering information
 
 | Interface | Address |
 |:--|:--|
